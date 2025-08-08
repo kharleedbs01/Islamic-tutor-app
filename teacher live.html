@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard</title>
+  <link rel="stylesheet" href="main.css">
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>📚 Teacher Dashboard</h2>
+        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="teacher live.html" data-page="teacher-live.html" class="active">Live Sessions</a></li>
+          <li><a href="#" data-page="upload-documents.html">Upload Document</a></li>
+          <li><a href="#" data-page="student-list.html">List of Students</a></li>
+          <li><a href="#" data-page="announcements.html">Announcements</a></li>
+          <li><a href="#" data-page="general-chat.html">General Chat</a></li>
+          <li><a href="#" data-page="private-chat.html">Private Chat</a></li>
+          <li><a href="#" data-page="progress-report.html">Progress Tracker</a></li>
+          <li><a href="login.html">Log Out</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <h2>📡 Live Sessions</h2>
+      
+      <!-- Start a live session now -->
+      <button onclick="startLiveSession()">Start Live Session</button>
+
+      <!-- Schedule a session -->
+      <h3>📅 Schedule a Session</h3>
+      <form id="scheduleForm">
+        <input type="text" id="topic" placeholder="Topic" required />
+        <input type="date" id="date" required />
+        <button type="submit">Schedule</button>
+      </form>
+
+      <!-- List of scheduled sessions -->
+      <h3>📋 Upcoming Sessions</h3>
+      <ul id="sessionList"></ul>
+    </main>
+  </div>
+
+  <script>
+    function startLiveSession() {
+      // Opens Jitsi Meet room in new tab
+      const roomName = "OnlineTutorRoom_" + Date.now();
+      window.open("https://meet.jit.si/" + roomName, "_blank");
+    }
+
+    // Handle scheduling
+    document.getElementById("scheduleForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const topic = document.getElementById("topic").value;
+      const date = document.getElementById("date").value;
+
+      const sessionList = document.getElementById("sessionList");
+      const li = document.createElement("li");
+      li.textContent = `${topic} - ${date}`;
+      sessionList.appendChild(li);
+
+      // Clear form
+      this.reset();
+    });
+  </script>
+</body>
+</html>

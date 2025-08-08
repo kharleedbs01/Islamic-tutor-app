@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard</title>
+  <link rel="stylesheet" href="main.css">
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>📚 Teacher Dashboard</h2>
+        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="teacher live.html" data-page="teacher-live.html" class="active">Live Sessions</a></li>
+          <li><a href="#" data-page="upload-documents.html">Upload Document</a></li>
+          <li><a href="#" data-page="student-list.html">List of Students</a></li>
+          <li><a href="#" data-page="announcements.html">Announcements</a></li>
+          <li><a href="#" data-page="general-chat.html">General Chat</a></li>
+          <li><a href="#" data-page="private-chat.html">Private Chat</a></li>
+          <li><a href="#" data-page="progress-report.html">Progress Tracker</a></li>
+          <li><a href="login.html">Log Out</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main class="content">
+      <iframe id="content-frame" src="welcome.html"></iframe>
+    </main>
+  </div>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <section id="live-sessions" class="dash-section">
+        <h3>📺 Live Sessions</h3>
+        <p>Live teaching with students. Integration with Jitsi Meet will be added later.</p>
+        <button>Start Live Class</button>
+      </section>
+
+      <section id="upload-doc" class="dash-section" style="display: none;">
+        <h3>📤 Upload Teaching Materials</h3>
+        <input type="file">
+        <div class="chat-box">
+          <p><strong>Student:</strong> Ustaz, can I get the PDF?</p>
+          <p><strong>You:</strong> I’m uploading it now.</p>
+        </div>
+        <input type="text" placeholder="Type your reply...">
+      </section>
+
+      <section id="student-list" class="dash-section" style="display: none;">
+        <h3>👥 List of Students</h3>
+        <ul>
+          <li>Ahmad Musa</li>
+          <li>Zainab Bello</li>
+          <li>Usman Ali</li>
+        </ul>
+      </section>
+
+      <section id="announcements" class="dash-section" style="display: none;">
+        <h3>📢 Announcements</h3>
+        <textarea rows="4" placeholder="Write announcement for all students..."></textarea>
+        <button>Post Announcement</button>
+      </section>
+
+      <section id="general-chat" class="dash-section" style="display: none;">
+        <h3>💬 General Chat</h3>
+        <div class="chat-box">
+          <p><strong>Student:</strong> Will we have class tomorrow?</p>
+          <p><strong>You:</strong> Yes, inshaAllah.</p>
+        </div>
+        <input type="text" placeholder="Type your reply...">
+      </section>
+
+      <section id="private-chat" class="dash-section" style="display: none;">
+        <h3>🔐 Private Chat</h3>
+        <div class="private-chat-container">
+          <div class="student-list">
+            <button onclick="switchChat('chatA')">Student A</button>
+            <button onclick="switchChat('chatB')">Student B</button>
+          </div>
+          <div class="chat-area">
+            <div id="chatA" class="chat-box private" style="display: block;">
+              <p><strong>Student A:</strong> I missed yesterday’s class.</p>
+              <p><strong>You:</strong> I’ll send you the summary.</p>
+            </div>
+            <div id="chatB" class="chat-box private" style="display: none;">
+              <p><strong>Student B:</strong> Is my assignment okay?</p>
+              <p><strong>You:</strong> Yes, good effort.</p>
+            </div>
+            <input type="text" placeholder="Reply to selected student...">
+          </div>
+        </div>
+      </section>
+
+      <section id="progress" class="dash-section" style="display: none;">
+        <h3>📊 Student Progress</h3>
+        <ul>
+          <li>Ahmad Musa - 85%</li>
+          <li>Zainab Bello - 92%</li>
+          <li>Usman Ali - 78%</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

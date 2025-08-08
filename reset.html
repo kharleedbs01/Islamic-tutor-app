@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Reset Password | Online Tutor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="main.css"> <!-- optional: for styling -->
+</head>
+<body class="reset-page">
+  <div class="reset-container">
+    <form class="reset-form">
+      <h2>Reset Password</h2>
+
+      <label for="email">Enter your Email or Username:</label>
+      <input type="text" id="email" name="email" placeholder="example@email.com" required>
+
+      <button type="submit">Reset Password</button>
+      <p><a href="login.html">Back to Login</a></p>
+    </form>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const resetForm = document.querySelector(".reset-form");
+
+      resetForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        if (!email) {
+          alert("Please enter your email or username.");
+          return;
+        }
+
+        alert("Password reset link has been sent to your email!");
+        setTimeout(() => {
+          window.location.href = "login.html";
+        }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>

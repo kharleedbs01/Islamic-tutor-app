@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <h2>👩‍🎓 Student Panel</h2>
+    <nav>
+      <a href="studentlive.html" onclick="showSection('live-sessions')">📺 Live Sessions</a>
+      <a href="#" onclick="showSection('documents')">📄 Documents</a>
+      <a href="#" onclick="showSection('announcements')">📢 Announcements</a>
+      <a href="#" onclick="showSection('assignments')">📄 Assignments</a>
+      <a href="#" onclick="showSection('general-chat')">💬 General Chat</a>
+      <a href="#" onclick="showSection('private-chat')">🔐 Private Chat</a>
+      <a href="#" onclick="showSection('progress')">📊 My Progress</a>
+      <a href="login.html">🚪 Log Out</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <section id="live-sessions" class="dash-section">
+      <h2>Live Class Schedule</h2>
+      <button class="join-btn">Join Live Session</button>
+    </section>
+
+    <section id="documents" class="dash-section" style="display: none;">
+      <h2>Uploaded Documents</h2>
+      <p>Files from your teacher will appear here.</p>
+    </section>
+
+    <section id="announcements" class="dash-section" style="display: none;">
+      <h2>Announcements</h2>
+      <p>Only viewable by students.</p>
+    </section>
+
+    <section id="general-chat" class="dash-section" style="display: none;">
+      <h2>General Chat</h2>
+      <p>Chat with your teacher and classmates.</p>
+    </section>
+
+    <section id="private-chat" class="dash-section" style="display: none;">
+      <h2>Private Chat with Teacher</h2>
+      <p>Only you and your teacher can see this conversation.</p>
+    </section>
+
+    <section id="progress" class="dash-section" style="display: none;">
+      <h2>Your Progress</h2>
+      <p>📊 Attendance: 82%<br>📘 Assignments: 90%</p>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

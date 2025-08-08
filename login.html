@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Online Tutor Student</title>
+  <link rel="stylesheet" href="main.css" />
+</head>
+<body>
+  <div class="overlay">
+    <div class="form-container">
+      <h2>🔐 Login</h2>
+      <form id="loginForm">
+        <input type="email" name="email" placeholder="Email Address" required />
+        <input type="password" name="password" placeholder="Password" required />
+
+        <select name="role" required>
+          <option value="">-- Select Role --</option>
+          <option value="student">🎓 Student</option>
+          <option value="teacher">👨‍🏫 Teacher</option>
+        </select>
+
+        <button type="submit">Login</button>
+      </form>
+
+      <p class="switch-link">Forgot your password? <a href="reset.html">Reset here</a></p>
+      <p class="switch-link">Don't have an account? <a href="register.html">Register here</a></p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const role = document.querySelector('select[name="role"]').value;
+
+      if (role === "student") {
+        window.location.href = "studdash.html";
+      } else if (role === "teacher") {
+        window.location.href = "teacherdb.html";
+      } else {
+        alert("Please select a valid role.");
+      }
+    });
+  </script>
+</body>
+</html>
